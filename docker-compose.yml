@@ -1,0 +1,18 @@
+# Optional: MySQL 8 for local development (matches the backend's default credentials)
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: jobwork-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: jobwork
+    ports:
+      - "3306:3306"
+    volumes:
+      - jobwork-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      retries: 20
+volumes:
+  jobwork-data:
